@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 // ─── Gallery Data ────────────────────────────────────────────────────────────
 
@@ -242,6 +243,8 @@ export function GalleryPageClient() {
           </motion.div>
         </div>
       </section>
+
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]} />
 
       {/* ── Filter + Gallery Grid ───────────────────────────────── */}
       <section className="bg-surface py-16 sm:py-24">

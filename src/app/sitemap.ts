@@ -12,6 +12,14 @@ const courseSlugs = [
   'statistics',
 ]
 
+const blogSlugs = [
+  'how-to-score-90-in-12th-commerce-board-exam',
+  'best-career-options-after-12th-commerce',
+  'why-coaching-classes-matter-for-commerce',
+  'ca-foundation-preparation-guide',
+  'difference-between-gseb-and-cbse-commerce',
+]
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -62,6 +70,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    {
+      url: `${BASE_URL}/blog`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/gandhidham-commerce-coaching`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
   ]
 
   const coursePages: MetadataRoute.Sitemap = courseSlugs.map((slug) => ({
@@ -71,5 +91,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...staticPages, ...coursePages]
+  const blogPages: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
+    url: `${BASE_URL}/blog/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
+  return [...staticPages, ...coursePages, ...blogPages]
 }

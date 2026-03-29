@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { academy as ACADEMY } from "@/data/academy";
 import { cn } from "@/lib/cn";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 // ─── Animation Variants ────────────────────────────────────────────────────
 
@@ -265,6 +266,8 @@ export function AboutClient() {
           </motion.div>
         </div>
       </section>
+
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Us' }]} />
 
       {/* ── Founder / Story Section ──────────────────────────────── */}
       <section className="relative py-24 lg:py-32 bg-background">

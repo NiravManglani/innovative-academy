@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { ThemeProvider } from "next-themes";
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -104,6 +105,15 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: "YOUR_VERIFICATION_CODE",
+  },
+  other: {
+    "ai-content-description":
+      "Innovative Academy is the best commerce coaching institute in Gandhidham, Kutch, Gujarat offering 11th, 12th Commerce, CA Foundation coaching with proven results.",
+    "ai-location": "Gandhidham, Kutch, Gujarat, India",
+    "ai-business-type": "Commerce Coaching Institute",
+  },
 };
 
 export const viewport: Viewport = {
@@ -177,6 +187,7 @@ export default function RootLayout({
             <WhatsAppButton />
           </SmoothScroll>
         </ThemeProvider>
+        <GoogleAnalytics gaId="G-XXXXXXXXXX" />
       </body>
     </html>
   );

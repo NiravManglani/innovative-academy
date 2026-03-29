@@ -9,6 +9,8 @@ import TeachingApproach from '@/components/sections/TeachingApproach';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import FAQSection from '@/components/sections/FAQSection';
 import CTASection from '@/components/sections/CTASection';
+import { testimonials } from '@/data/academy';
+import { generateReviewSchemas, generateAggregateRatingSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Innovative Academy | Commerce Coaching in Gandhidham, Kutch',
@@ -64,12 +66,23 @@ const jsonLd = {
   },
 };
 
+const aggregateRatingSchema = generateAggregateRatingSchema();
+const reviewSchemas = generateReviewSchemas(testimonials);
+
 export default function HomePage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aggregateRatingSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchemas) }}
       />
       <SmoothScroll>
         {/* 1. Hero (dark) */}

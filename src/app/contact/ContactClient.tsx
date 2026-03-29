@@ -37,6 +37,7 @@ const FacebookIcon = ({ className }: { className?: string }) => (
 );
 import { academy as ACADEMY, courses } from "@/data/academy";
 import { cn } from "@/lib/cn";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 // ─── Form Schema ────────────────────────────────────────────────────────────
 
@@ -167,6 +168,8 @@ export function ContactClient() {
           </motion.div>
         </div>
       </section>
+
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
 
       {/* ── WhatsApp Banner ──────────────────────────────────────── */}
       <motion.section

@@ -336,6 +336,52 @@ export function generateReviewSchema(review: {
 }
 
 /**
+ * Review schemas for multiple testimonials.
+ */
+export function generateReviewSchemas(testimonials: any[]) {
+  return testimonials.map((t) => ({
+    "@type": "Review",
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: t.rating || 5,
+      bestRating: 5,
+    },
+    author: {
+      "@type": "Person",
+      name: t.name,
+    },
+    reviewBody: t.text,
+    itemReviewed: {
+      "@type": "EducationalOrganization",
+      name: "Innovative Academy",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Gandhidham",
+        addressRegion: "Gujarat",
+        addressCountry: "IN",
+      },
+    },
+  }));
+}
+
+/**
+ * AggregateRating schema for the academy.
+ */
+export function generateAggregateRatingSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "Innovative Academy",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "500",
+      bestRating: "5",
+    },
+  };
+}
+
+/**
  * BreadcrumbList schema for navigation.
  */
 export function generateBreadcrumbSchema(

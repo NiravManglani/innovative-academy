@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { academy as ACADEMY } from "@/data/academy";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -136,6 +137,8 @@ export function FAQPageClient({ faqGroups }: { faqGroups: FAQGroup[] }) {
           </motion.div>
         </div>
       </section>
+
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]} />
 
       {/* ── Search + FAQ Groups ─────────────────────────────────── */}
       <section className="bg-surface py-16 sm:py-24">

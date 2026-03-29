@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { academy as ACADEMY } from "@/data/academy";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 // ─── Icon Map ────────────────────────────────────────────────────────────────
 
@@ -153,6 +154,8 @@ export function CoursesPageClient() {
           </motion.div>
         </div>
       </section>
+
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Courses' }]} />
 
       {/* ── Filter Tabs + Grid ──────────────────────────────────── */}
       <section className="bg-surface py-16 sm:py-24">
